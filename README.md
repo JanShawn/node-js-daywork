@@ -1,24 +1,28 @@
 # node-js-daywork
 
-Node.js 後端學習練習專案，主要紀錄每天的 Node.js / Express 基礎練習內容。
+這個 repo 是 Node.js / Express 後端練習紀錄，依照每天的學習主題整理成 `day*.js` 檔案。前半段以 Node.js 內建模組為主，後半段開始練習 Express、middleware、router 與基本 CRUD API。
 
-## 練習內容
+## 學習進度
 
-| Day | 主題 | 檔案 | 參考 |
+| Day | 主題 | 檔案 | 筆記 |
 | --- | --- | --- | --- |
-| Day 1 | 模組化概念、fs/promises | `day1.js` | [HackMD](https://hackmd.io/LZCbpJ2LQpSA_X-IZUActw?view) |
-| Day 2 | 單一職責原則 | `day2.js` | [HackMD](https://hackmd.io/ZPqNRjY-TUiW7SJ5uiLkBw?view) |
-| Day 3 | process.env、.env、dotenv | `day3.js` | [HackMD](https://hackmd.io/iX8o6ckZR3uIdSWQ_wgj-A?view) |
-| Day 4 | Node.js 內建 http 模組 | `day4.js` | [HackMD](https://hackmd.io/817kBdgkTYSwzrIIhwdt9A?view) |
-| Day 5 | formidable 與檔案上傳 | `day5.js` | [HackMD](https://hackmd.io/7MEEiyr_Szi65frJn17seg?view) |
-| Day 6 | 路由設計 | `day6.js` | [HackMD](https://hackmd.io/NEQXdyTTTcic6uxqHNPbXg?view) |
-| Day 7 | Express 框架入門 | `day7.js` | [HackMD](https://hackmd.io/hmdYIyjOQ_uXvxjmjXj59g?view) |
-| Day 8 | 網址規則、req.params 與 req.query | `day8.js` | [HackMD](https://hackmd.io/efl34vvNRUahl-zs5andDQ?view) |
+| Day 1 | `fs/promises` 檔案操作 | `day1.js` | [HackMD](https://hackmd.io/LZCbpJ2LQpSA_X-IZUActw?view) |
+| Day 2 | 模組匯入與匯出 | `day2.js` | [HackMD](https://hackmd.io/ZPqNRjY-TUiW7SJ5uiLkBw?view) |
+| Day 3 | `process.env` 與 dotenv | `day3.js` | [HackMD](https://hackmd.io/iX8o6ckZR3uIdSWQ_wgj-A?view) |
+| Day 4 | Node.js 原生 HTTP server | `day4.js` | [HackMD](https://hackmd.io/817kBdgkTYSwzrIIhwdt9A?view) |
+| Day 5 | formidable 檔案上傳 | `day5.js` | [HackMD](https://hackmd.io/7MEEiyr_Szi65frJn17seg?view) |
+| Day 6 | 綜合練習 | `day6.js` | [HackMD](https://hackmd.io/NEQXdyTTTcic6uxqHNPbXg?view) |
+| Day 7 | Express 基本路由 | `day7.js` | [HackMD](https://hackmd.io/hmdYIyjOQ_uXvxjmjXj59g?view) |
+| Day 8 | `req.params` 與 `req.query` | `day8.js` | [HackMD](https://hackmd.io/efl34vvNRUahl-zs5andDQ?view) |
+| Day 9 | Middleware、CORS、JSON body | `day9.js` | [HackMD](https://hackmd.io/8Nbuef24QLeW2Uy68MTZxw?view) |
+| Day 10 | Express Router 拆分路由 | `day10.js`, `routes/members_day10.js` | [HackMD](https://hackmd.io/8h-HH5WvSeClpuzKCLtFFA?view) |
+| Day 11 | 會員 CRUD API | `day11.js`, `routes/members_day11.js` | [HackMD](https://hackmd.io/gMFdvWuCRR21CWDcQI5rSw?view) |
 
 ## 使用技術
 
 - Node.js
 - Express
+- CORS
 - formidable
 - dotenv
 - CommonJS
@@ -29,9 +33,9 @@ Node.js 後端學習練習專案，主要紀錄每天的 Node.js / Express 基�
 npm install
 ```
 
-## 執行練習
+## 執行方式
 
-依照想查看的練習檔案執行：
+每一天是獨立練習檔案，可以依照想測試的主題執行對應檔案：
 
 ```bash
 node day1.js
@@ -39,16 +43,39 @@ node day2.js
 node day3.js
 ```
 
-部分練習會啟動本機伺服器，例如：
+Express 相關練習可以執行：
 
 ```bash
 node day7.js
+node day8.js
+node day9.js
+node day10.js
+node day11.js
 ```
 
-預設可在瀏覽器開啟：
+伺服器預設啟動在：
 
 ```text
 http://localhost:3000
+```
+
+## Day 11 API 範例
+
+Day 11 目前使用 `day11.js` 掛載 `routes/members_day11.js`，路由前綴是 `/member`。
+
+| Method | Path | 說明 |
+| --- | --- | --- |
+| GET | `/member` | 取得會員列表 |
+| POST | `/member` | 新增會員 |
+| PUT | `/member/:id` | 更新指定會員 |
+| DELETE | `/member/:id` | 刪除指定會員 |
+
+新增或更新會員時，body 範例：
+
+```json
+{
+  "name": "王小明"
+}
 ```
 
 ## 專案結構
@@ -63,7 +90,13 @@ node-js-daywork/
 ├── day6.js
 ├── day7.js
 ├── day8.js
+├── day9.js
+├── day10.js
+├── day11.js
 ├── fileManager.js
+├── routes/
+│   ├── members_day10.js
+│   └── members_day11.js
 ├── package.json
 └── README.md
 ```
