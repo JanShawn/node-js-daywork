@@ -17,6 +17,9 @@
 | Day 9 | Middleware、CORS、JSON body | `day9.js` | [HackMD](https://hackmd.io/8Nbuef24QLeW2Uy68MTZxw?view) |
 | Day 10 | Express Router 拆分路由 | `day10.js`, `routes/members_day10.js` | [HackMD](https://hackmd.io/8h-HH5WvSeClpuzKCLtFFA?view) |
 | Day 11 | 會員 CRUD API | `day11.js`, `routes/members_day11.js` | [HackMD](https://hackmd.io/gMFdvWuCRR21CWDcQI5rSw?view) |
+| Day 12 | 密碼安全與 bcrypt | `day12.js` | [HackMD](https://hackmd.io/HnJobkdXSbiizaN1qufu-A?view) |
+| Day 13 | JWT 概念與簽發 | `day13.js` | [HackMD](https://hackmd.io/gI-k28j2RJWxQgGPCrwvpg?view) |
+| Day 14 | JWT 驗證與自訂 Middleware | `day14.js`, `middleware/day14_auth.js` | [HackMD](https://hackmd.io/QEFjZzKARr6OW6aS_F9AcA?view) |
 
 ## 使用技術
 
@@ -25,6 +28,8 @@
 - CORS
 - formidable
 - dotenv
+- bcrypt
+- jsonwebtoken
 - CommonJS
 
 ## 安裝
@@ -51,6 +56,7 @@ node day8.js
 node day9.js
 node day10.js
 node day11.js
+node day14.js
 ```
 
 伺服器預設啟動在：
@@ -76,6 +82,31 @@ Day 11 目前使用 `day11.js` 掛載 `routes/members_day11.js`，路由前綴�
 {
   "name": "王小明"
 }
+```
+
+## Day 14 API 範例
+
+Day 14 練習 JWT 驗證與自訂 Middleware，伺服器啟動在 `http://localhost:3000`。
+
+| Method | Path | 驗證 | 說明 |
+| --- | --- | --- | --- |
+| POST | `/login` | 不需要 | 登入，回傳 JWT Token |
+| GET | `/profile` | Bearer Token | 取得目前登入使用者資訊 |
+
+取得 Token 後，存取受保護路由時需在 Header 加上：
+
+```
+Authorization: Bearer <token>
+```
+
+curl 測試範例：
+
+```bash
+# 登入取得 token
+curl -X POST http://localhost:3000/login -H "Content-Type: application/json" -d "{}"
+
+# 帶 token 存取 profile
+curl http://localhost:3000/profile -H "Authorization: Bearer <貼上token>"
 ```
 
 ## 專案結構
