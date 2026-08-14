@@ -18,7 +18,7 @@ app.post('/login', (req, res) => {
   const token = jwt.sign({userId: 1, email: 'member@gym.com'}, SECRET, {
     expiresIn: '7d',
   })
-  res.json({status: 'success', message: '登入成功', token})
+  res.json({status: 'success', message: '登入成功'})
   // ============================
 })
 
